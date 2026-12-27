@@ -21,10 +21,7 @@ function ChatHeader({ onOpenSidebar }) {
       </div>
       <div className="header-actions">
         {!isLoading && !user && (
-          <>
-            <Link className="header-auth-link" to="/login">Sign in</Link>
-            <Link className="header-register-link" to="/register">Register</Link>
-          </>
+          <Link className="header-auth-link" to="/login">Sign in</Link>
         )}
       </div>
       {!isLoading && !user && (
@@ -41,10 +38,7 @@ function ChatHeader({ onOpenSidebar }) {
       {isProfileMenuOpen && !user && (
         <div className="profile-menu">
           {isLoading ? <span className="profile-menu-status">Checking account...</span> : (
-            <>
-              <Link to="/login" onClick={() => setIsProfileMenuOpen(false)}>Sign in</Link>
-              <Link to="/register" onClick={() => setIsProfileMenuOpen(false)}>Register</Link>
-            </>
+            <Link to="/login" onClick={() => setIsProfileMenuOpen(false)}>Sign in</Link>
           )}
         </div>
       )}

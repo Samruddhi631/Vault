@@ -54,8 +54,7 @@
   white-space: nowrap;
 }
 
-.header-auth-link,
-.header-register-link {
+.header-auth-link {
   min-height: 29px;
   display: inline-flex;
   align-items: center;
@@ -72,16 +71,6 @@
 
 .header-auth-link:hover {
   background: var(--color-control-hover);
-}
-
-.header-register-link {
-  border-color: transparent;
-  background: var(--color-accent);
-  color: var(--color-accent-button-text);
-}
-
-.header-register-link:hover {
-  background: var(--color-accent-hover);
 }
 
 .header-brand-mobile,

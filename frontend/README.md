@@ -7,16 +7,15 @@ This template provides a minimal setup to get React working in Vite with HMR and
 Google sign-in uses Google Identity Services in the frontend and verifies the returned ID token in the backend. Configure the same Google OAuth **Web application** client ID in both local environment files:
 
 - `frontend/.env`: `VITE_GOOGLE_CLIENT_ID=<your Google client ID>`
-- `frontend/.env`: `VITE_API_URL=http://localhost:3000` (the backend origin; an origin ending in `/api` is also accepted)
 - `backend/.env`: `GOOGLE_CLIENT_ID=<the same Google client ID>`
 
-In Google Cloud Console, add the frontend origin (for local development, `http://localhost:5173`) to **Authorized JavaScript origins** for that OAuth client. The backend must be reachable at the URL configured by `VITE_API_URL`, and its existing `MONGODB_URI` and `JWT_SECRET` settings must be configured. Restart both dev servers after editing environment files.
+In Google Cloud Console, add the frontend origin (for local development, `http://localhost:5173`) to **Authorized JavaScript origins** for that OAuth client. During local development, API requests and Socket.IO use `http://localhost:3000`; production uses the frontend's own origin. Configure the backend's existing `MONGODB_URI` and `JWT_SECRET` settings.
 
 The backend verifies Google's signature, audience, and verified-email claim before creating or signing into a Vault account. A verified Google address matching an existing Vault email is linked to that account; Google-only accounts continue to sign in with Google. Successful sign-in uses the same HttpOnly session cookie as email/password login.
 
 ## Render deployment with `backend` as the root
 
-Set the Render service's Root Directory to `backend`, Build Command to `npm ci`, and Start Command to `node server.js`. Before pushing frontend changes, run `npm run build` from `frontend`; Vite writes the generated site to `backend/public`, which must be committed so it is included in the backend-root deployment. The backend serves those files and uses same-origin API and Socket.IO URLs in production. The tracked `frontend/.env.production` intentionally leaves `VITE_API_URL` blank so local `.env` values cannot bake a localhost URL into the production bundle. If Google sign-in is enabled, set `VITE_GOOGLE_CLIENT_ID` in `frontend/.env` before building; that client ID is public and is included in the generated site.
+Set the Render service's Root Directory to `backend`, Build Command to `npm ci`, and Start Command to `node server.js`. Before pushing frontend changes, run `npm run build` from `frontend`; Vite writes the generated site to `backend/public`, which must be committed so it is included in the backend-root deployment. The backend serves those files and uses same-origin API and Socket.IO URLs in production. If Google sign-in is enabled, set `VITE_GOOGLE_CLIENT_ID` in `frontend/.env` before building; that client ID is public and is included in the generated site.
 
 ## Shared application state
 

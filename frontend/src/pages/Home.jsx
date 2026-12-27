@@ -20,9 +20,7 @@ import {
 import { useAuth } from '../context/useAuth'
 import '../components/chat/ChatLayout.css'
 
-const configuredApiUrl = import.meta.env.VITE_API_URL?.trim()
-const API_URL = (configuredApiUrl || (import.meta.env.DEV ? 'http://localhost:3000' : ''))
-  .replace(/\/+$/, '')
+const API_URL = import.meta.env.DEV ? 'http://localhost:3000' : ''
 const SOCKET_URL = API_URL || window.location.origin
 const CHAT_API_URL = `${API_URL}/api/chat`
 const SOCKET_RESPONSE_TIMEOUT = 120000
