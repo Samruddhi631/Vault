@@ -14,6 +14,10 @@ In Google Cloud Console, add the frontend origin (for local development, `http:/
 
 The backend verifies Google's signature, audience, and verified-email claim before creating or signing into a Vault account. A verified Google address matching an existing Vault email is linked to that account; Google-only accounts continue to sign in with Google. Successful sign-in uses the same HttpOnly session cookie as email/password login.
 
+## Render deployment with `backend` as the root
+
+Set the Render service's Root Directory to `backend`, Build Command to `npm ci`, and Start Command to `node server.js`. Before pushing frontend changes, run `npm run build` from `frontend`; Vite writes the generated site to `backend/public`, which must be committed so it is included in the backend-root deployment. The backend serves those files and uses same-origin API and Socket.IO URLs in production. The tracked `frontend/.env.production` intentionally leaves `VITE_API_URL` blank so local `.env` values cannot bake a localhost URL into the production bundle. If Google sign-in is enabled, set `VITE_GOOGLE_CLIENT_ID` in `frontend/.env` before building; that client ID is public and is included in the generated site.
+
 ## Shared application state
 
 Redux Toolkit keeps chat action creators in `src/redux/actions`, reducers in `src/redux/reducers`, and the configured store in `src/redux/store`. The authenticated `GET /api/chat/` endpoint loads saved chat metadata when Home mounts, while `GET /api/chat/:chatId/messages` loads messages when a saved conversation is selected. A new conversation remains a frontend-only draft until its first message creates a backend chat. Short-lived UI state, such as the current composer text and sidebar visibility, remains local to its components.

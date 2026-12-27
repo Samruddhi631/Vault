@@ -19,6 +19,7 @@ coverage
 **/.env.*
 !**/.env.example
 !**/.env.sample
+!.env.production
 .env
 
 # Editor directories and files

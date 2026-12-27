@@ -20,11 +20,11 @@ app.use(cors({
 app.use('/api/auth',authRoutes);
 app.use('/api/chat',chatRoutes);
 
-const frontendDist = path.resolve(__dirname, '../../frontend/dist');
-app.use(express.static(frontendDist));
+const frontendPublic = path.resolve(__dirname, '../public');
+app.use(express.static(frontendPublic));
 app.get('/{*path}', (req, res, next) => {
     if (req.path.startsWith('/api/')) return next();
-    res.sendFile(path.join(frontendDist, 'index.html'));
+    res.sendFile(path.join(frontendPublic, 'index.html'));
 });
 
 module.exports = app;
