@@ -30,9 +30,9 @@ function GoogleSignInButton({ onCredential, disabled }) {
   const onCredentialRef = useRef(onCredential)
   const disabledRef = useRef(disabled)
   const [loadError, setLoadError] = useState('')
-  const clientId = import.meta.env. GOOGLE_CLIENT_ID?.trim()
+  const clientId = import.meta.env.GOOGLE_CLIENT_ID?.trim()
   const error = !clientId
-    ? 'Google sign-in is not configured. Set  GOOGLE_CLIENT_ID in frontend/.env.'
+    ? 'Google sign-in is not configured. Set GOOGLE_CLIENT_ID in frontend/.env.'
     : loadError
 
   useEffect(() => {
