@@ -267,6 +267,11 @@ a {
   min-height: 42px;
 }
 
+.google-auth-button > div {
+  overflow: hidden;
+  border-radius: 22px;
+}
+
 .google-auth-button[aria-disabled='true'] {
   opacity: 0.6;
   pointer-events: none;
