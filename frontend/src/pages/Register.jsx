@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
+import GoogleSignInButton from '../components/GoogleSignInButton'
 import { useAuth } from '../context/useAuth'
 
 function Register() {
@@ -13,7 +14,7 @@ function Register() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const navigate = useNavigate()
-  const { user, isLoading, register } = useAuth()
+  const { user, isLoading, register, loginWithGoogle } = useAuth()
 
   useEffect(() => {
     if (!isLoading && user) navigate('/', { replace: true })
@@ -48,11 +49,28 @@ function Register() {
     }
   }
 
+  async function handleGoogleCredential(credential) {
+    setError('')
+    setSubmitting(true)
+    try {
+      await loginWithGoogle(credential)
+      navigate('/')
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || requestError.message)
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
   return (
     <AuthLayout
       mode="register"
-      title="Create your account"
-      subtitle="Start organizing your ideas today."
+      title="Create your Vault"
+      subtitle="Save your conversations and ideas in one place."
+      storyTitle="Let's get you started!"
+      storySubtitle="Create your space and start chatting with Vault."
+      mobileTitle="Let's get you started!"
+      mobileSubtitle="Create your space and start chatting with Vault."
     >
       <form className="auth-form" onSubmit={handleSubmit}>
         <div className="name-fields">
@@ -63,7 +81,7 @@ function Register() {
               name="firstName"
               value={formData.firstName}
               onChange={handleChange}
-              placeholder="First name"
+              placeholder="Alex"
               autoComplete="given-name"
               required
             />
@@ -75,20 +93,20 @@ function Register() {
               name="lastName"
               value={formData.lastName}
               onChange={handleChange}
-              placeholder="Last name"
+              placeholder="Mercer"
               autoComplete="family-name"
               required
             />
           </label>
         </div>
         <label>
-          Email address
+          Email
           <input
             type="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="you@example.com"
+            placeholder="alex@vault.space"
             autoComplete="email"
             required
           />
@@ -100,20 +118,24 @@ function Register() {
             name="password"
             value={formData.password}
             onChange={handleChange}
-            placeholder="Create a password"
+            placeholder="At least 8 characters"
             autoComplete="new-password"
             required
           />
         </label>
-        {error && <p className="auth-form-error" role="alert">{error}</p>}
         <button
           className="button auth-submit"
           type="submit"
           disabled={submitting || isLoading}
         >
-          {submitting ? 'Creating Account...' : 'Create Account'}
+          {submitting ? 'Creating account...' : 'Create Account'}
         </button>
       </form>
+      {error && <p className="auth-form-error" role="alert">{error}</p>}
+      <GoogleSignInButton
+        onCredential={handleGoogleCredential}
+        disabled={submitting || isLoading}
+      />
       <p className="auth-switch">
         Already have an account? <Link to="/login">Log in</Link>
       </p>

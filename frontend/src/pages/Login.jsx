@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import AuthLayout from '../components/AuthLayout'
+import GoogleSignInButton from '../components/GoogleSignInButton'
 import { useAuth } from '../context/useAuth'
 
 function Login() {
@@ -8,7 +9,7 @@ function Login() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const navigate = useNavigate()
-  const { user, isLoading, login } = useAuth()
+  const { user, isLoading, login, loginWithGoogle } = useAuth()
 
   useEffect(() => {
     if (!isLoading && user) navigate('/', { replace: true })
@@ -36,21 +37,38 @@ function Login() {
     }
   }
 
+  async function handleGoogleCredential(credential) {
+    setError('')
+    setSubmitting(true)
+    try {
+      await loginWithGoogle(credential)
+      navigate('/')
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || requestError.message)
+    } finally {
+      setSubmitting(false)
+    }
+  }
+
   return (
     <AuthLayout
       mode="login"
-      title="Log in to Vault"
-      subtitle="Enter your details to continue."
+      title="Welcome Back"
+      subtitle="Sign in to pick up where you and Vault left off."
+      storyTitle="Your little corner of intelligence."
+      storySubtitle="Keep your ideas, questions, and late-night sparks safe in one calm place."
+      mobileTitle="Welcome Back"
+      mobileSubtitle="Your little corner of intelligence."
     >
       <form className="auth-form" onSubmit={handleSubmit}>
         <label>
-          Email address
+          Email
           <input
             type="email"
             name="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="you@example.com"
+            placeholder="alex@vault.space"
             autoComplete="email"
             required
           />
@@ -67,15 +85,19 @@ function Login() {
             required
           />
         </label>
-        {error && <p className="auth-form-error" role="alert">{error}</p>}
         <button
           className="button auth-submit"
           type="submit"
           disabled={submitting || isLoading}
         >
-          {submitting ? 'Logging in...' : 'Log in'}
+          {submitting ? 'Signing in...' : 'Sign in to Vault'}
         </button>
       </form>
+      {error && <p className="auth-form-error" role="alert">{error}</p>}
+      <GoogleSignInButton
+        onCredential={handleGoogleCredential}
+        disabled={submitting || isLoading}
+      />
       <p className="auth-switch">
         New to Vault? <Link to="/register">Create an account</Link>
       </p>

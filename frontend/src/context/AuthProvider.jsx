@@ -4,7 +4,10 @@ import { useDispatch } from 'react-redux'
 import { clearChatHistory } from '../redux/actions/chatActions'
 import AuthContext from './authContextValue'
 
-const AUTH_URL = 'http://localhost:3000/api/auth'
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim() || 'http://localhost:3000'
+const apiUrl = configuredApiUrl.replace(/\/+$/, '')
+const apiRoot = apiUrl.endsWith('/api') ? apiUrl : `${apiUrl}/api`
+const AUTH_URL = `${apiRoot}/auth`
 let sessionRequest
 
 function getCurrentUser() {
@@ -70,6 +73,17 @@ export function AuthProvider({ children }) {
     return response.data.user
   }
 
+  async function loginWithGoogle(credential) {
+    const response = await axios.post(`${AUTH_URL}/google`, { credential }, {
+      withCredentials: true,
+    })
+    if (!response.data?.user?._id) {
+      throw new Error('The Google login response did not include a user.')
+    }
+    setUser(response.data.user)
+    return response.data.user
+  }
+
   async function logout() {
     await axios.post(`${AUTH_URL}/logout`, {}, { withCredentials: true })
     dispatch(clearChatHistory())
@@ -85,6 +99,7 @@ export function AuthProvider({ children }) {
     isLoading,
     login,
     register,
+    loginWithGoogle,
     logout,
     expireSession,
   }

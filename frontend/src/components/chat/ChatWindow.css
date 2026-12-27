@@ -23,6 +23,10 @@
   text-align: center;
 }
 
+.welcome-state > .assistant-avatar {
+  animation: welcome-orb-float 3s ease-in-out infinite;
+}
+
 .welcome-greeting {
   margin-top: 20px;
   color: var(--color-accent-text);
@@ -243,6 +247,17 @@
 @keyframes typing {
   0%, 60%, 100% { opacity: .35; transform: translateY(0); }
   30% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes welcome-orb-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-state > .assistant-avatar {
+    animation: none;
+  }
 }
 
 @media (max-width: 699px) {

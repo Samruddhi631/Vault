@@ -10,7 +10,16 @@ lerna-debug.log*
 node_modules
 dist
 dist-ssr
+coverage
+.vite
 *.local
+
+# Local environment variables (keep safe example templates)
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.sample
+.env
 
 # Editor directories and files
 .vscode/*
