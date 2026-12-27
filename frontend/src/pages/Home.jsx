@@ -20,7 +20,11 @@ import {
 import { useAuth } from '../context/useAuth'
 import '../components/chat/ChatLayout.css'
 
-const SOCKET_URL = 'http://localhost:3000'
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim()
+const API_URL = (configuredApiUrl || (import.meta.env.DEV ? 'http://localhost:3000' : ''))
+  .replace(/\/+$/, '')
+const SOCKET_URL = API_URL || window.location.origin
+const CHAT_API_URL = `${API_URL}/api/chat`
 const SOCKET_RESPONSE_TIMEOUT = 120000
 
 function createMessage(role, content) {
@@ -233,7 +237,7 @@ function Home() {
       setIsHistoryLoading(true)
 
       try {
-        const response = await axios.get('http://localhost:3000/api/chat/', {
+        const response = await axios.get(`${CHAT_API_URL}/`, {
           withCredentials: true,
           signal: controller.signal,
         })
@@ -346,7 +350,7 @@ function Home() {
 
     try {
       const response = await axios.get(
-        `http://localhost:3000/api/chat/${encodeURIComponent(chatId)}/messages`,
+        `${CHAT_API_URL}/${encodeURIComponent(chatId)}/messages`,
         {
           withCredentials: true,
           signal: controller.signal,
@@ -486,7 +490,7 @@ function Home() {
 
       try {
         const response = await axios.post(
-          'http://localhost:3000/api/chat/',
+          `${CHAT_API_URL}/`,
           { title },
           { withCredentials: true },
         )

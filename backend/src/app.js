@@ -1,4 +1,5 @@
 const express = require('express');
+const path = require('path');
 const cookieParser =require('cookie-parser');
 
 // Routes
@@ -18,5 +19,12 @@ app.use(cors({
 // Using Routes 
 app.use('/api/auth',authRoutes);
 app.use('/api/chat',chatRoutes);
+
+const frontendDist = path.resolve(__dirname, '../../frontend/dist');
+app.use(express.static(frontendDist));
+app.get('/{*path}', (req, res, next) => {
+    if (req.path.startsWith('/api/')) return next();
+    res.sendFile(path.join(frontendDist, 'index.html'));
+});
 
 module.exports = app;

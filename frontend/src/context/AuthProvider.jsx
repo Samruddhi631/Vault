@@ -4,7 +4,8 @@ import { useDispatch } from 'react-redux'
 import { clearChatHistory } from '../redux/actions/chatActions'
 import AuthContext from './authContextValue'
 
-const configuredApiUrl = import.meta.env.VITE_API_URL?.trim() || 'http://localhost:3000'
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim()
+  || (import.meta.env.DEV ? 'http://localhost:3000' : '')
 const apiUrl = configuredApiUrl.replace(/\/+$/, '')
 const apiRoot = apiUrl.endsWith('/api') ? apiUrl : `${apiUrl}/api`
 const AUTH_URL = `${apiRoot}/auth`
